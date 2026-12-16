@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import TopHome from '../components/TopHome.astro';
-import KouzaAd from '../components/KouzaAd.astro';
+import KouzaBanner from '../components/KouzaBanner.astro';
 import { SITE_NAME, categories, shiQuestions, site, yearSpan } from '../lib/data';
 
 // トップ。行政書士試験の過去問（R7 から新しい順）
@@ -22,6 +22,11 @@ const jsonLd = {
 ---
 <Base title={title} description={description} path="/" jsonLd={jsonLd}>
   <TopHome exam="shi" bg="行">
+  <!-- 講座の広告（1画面目のすぐ下） -->
+  <section>
+    <KouzaBanner />
+  </section>
+
   <!-- つかい方 -->
   <section id="howto">
     <h2 class="text-2xl mb-4">このサイトのつかい方</h2>
@@ -64,10 +69,6 @@ const jsonLd = {
         </p>
       </div>
     </div>
-  </section>
-
-  <section>
-    <KouzaAd />
   </section>
 
   </TopHome>
